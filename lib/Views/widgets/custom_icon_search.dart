@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 
 class CustomSearchIcon extends StatelessWidget {
-  const CustomSearchIcon({super.key});
+  const CustomSearchIcon({Key? key, required this.icon}): super(key: key);
+  final IconData icon; // Default icon is search
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -13,10 +14,10 @@ class CustomSearchIcon extends StatelessWidget {
       ),
       child: Center(
         child: IconButton(
-          icon: const Icon(Icons.search),
-          onPressed: () {
-            // Handle search button press
-          },
+          onPressed: () {},
+            // Handle search button press  },
+            icon:  Icon(icon,
+            size: 28,),
         ),
       ),
     );
