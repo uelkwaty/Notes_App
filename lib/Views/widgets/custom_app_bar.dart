@@ -11,7 +11,7 @@ class CustomAppBar extends StatelessWidget {
     return Row(
       children: [
         Text(title, style: const TextStyle(fontSize: 30)),
-
+        const Spacer(),
         CustomSearchIcon(icon: icon),
       ],
     );
