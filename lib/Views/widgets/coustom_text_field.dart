@@ -2,12 +2,21 @@ import 'package:flutter/material.dart';
 import 'package:note_app/Views/widgets/constants.dart';
 
 class CustomTextField extends StatelessWidget {
-  const CustomTextField({super.key, this.hint, this.maxLines});
+  const CustomTextField({super.key, this.hint, this.maxLines, this.onSaved});
   final String? hint;
   final int? maxLines;
+  final void Function(String?)? onSaved;
   @override
   Widget build(BuildContext context) {
-    return TextField(
+    return TextFormField(
+      onSaved: onSaved,
+      validator: (value) {
+        if (value?.isEmpty ?? true) {
+          return 'This field is required';
+        } else {
+          return null;
+        }
+      },
       cursorColor: KPrimaryColor,
       maxLines: maxLines ?? 1,
       decoration: InputDecoration(
