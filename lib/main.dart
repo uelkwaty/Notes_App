@@ -5,9 +5,11 @@ import 'package:note_app/Model/Note_model.dart';
 import 'package:note_app/Views/notes_view.dart';
 import 'package:note_app/Views/widgets/constants.dart';
 import 'package:note_app/cubits/add_note_cubit/notes_cubit.dart';
+import 'package:note_app/simpie_bloc_observer.dart';
 
 void main() async {
   await Hive.initFlutter();
+  Bloc.observer = SimpleBlocObserver();
   await Hive.openBox(KNoteBox);
   Hive.registerAdapter(NoteModelAdapter());
   runApp(const NotesApp());
