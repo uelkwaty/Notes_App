@@ -12,12 +12,11 @@ class NotesCubit extends Cubit<NotesState> {
   addNote(NoteModel note) async {
     emit(NotesLoading());
     try {
-      var notebox = Hive.box(KNoteBox);
-      emit(NotesSuccess());
+      var notebox = Hive.box<NoteModel>(KNoteBox);
       await notebox.add(note);
+      emit(NotesSuccess());
     } catch (e) {
       emit(NotesFailure(e.toString()));
-      // TODO
     }
   }
 }

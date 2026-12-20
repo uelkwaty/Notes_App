@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:note_app/Views/widgets/add_note_bottom_sheet.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:note_app/Model/Note_model.dart';
 import 'package:note_app/Views/widgets/coustom_text_field.dart';
 import 'package:note_app/Views/widgets/custom_buttom.dart';
+import 'package:note_app/cubits/add_note_cubit/notes_cubit.dart';
 
 class AddNoteForm extends StatefulWidget {
   const AddNoteForm({super.key});
@@ -31,8 +33,16 @@ class _AddNoteFormState extends State<AddNoteForm> {
           const SizedBox(height: 16),
           CustomBottom(
             onTap: () {
-              if (formKey.currentState?.validate() ?? false) {
-                formKey.currentState?.save();
+              if (formKey.currentState!.validate()) {
+                formKey.currentState!.save();
+                var noteModel = NoteModel(
+                  title: title!,
+                  subTitle: subTitle!,
+                  date: DateTime.now().toString(),
+                  color: Colors.orange.toARGB32(),
+                );
+                BlocProvider.of<NotesCubit>(context).addNote(noteModel);
+
                 Navigator.pop(context, {'title': title, 'subTitle': subTitle});
               } else {
                 autoValidateMode = AutovalidateMode.always;
