@@ -31,23 +31,31 @@ class _AddNoteFormState extends State<AddNoteForm> {
             onSaved: (value) => subTitle = value,
           ),
           const SizedBox(height: 16),
-          CustomBottom(
-            onTap: () {
-              if (formKey.currentState!.validate()) {
-                formKey.currentState!.save();
-                var noteModel = NoteModel(
-                  title: title!,
-                  subTitle: subTitle!,
-                  date: DateTime.now().toString(),
-                  color: Colors.orange.toARGB32(),
-                );
-                BlocProvider.of<NotesCubit>(context).addNote(noteModel);
+          BlocBuilder<NotesCubit, NotesState>(
+            builder: (context, state) {
+              return CustomBottom(
+                isLoading: state is NotesLoading ? true : false,
+                onTap: () {
+                  if (formKey.currentState!.validate()) {
+                    formKey.currentState!.save();
+                    var noteModel = NoteModel(
+                      title: title!,
+                      subTitle: subTitle!,
+                      date: DateTime.now().toString(),
+                      color: Colors.orange.toARGB32(),
+                    );
+                    BlocProvider.of<NotesCubit>(context).addNote(noteModel);
 
-                Navigator.pop(context, {'title': title, 'subTitle': subTitle});
-              } else {
-                autoValidateMode = AutovalidateMode.always;
-                setState(() {});
-              }
+                    Navigator.pop(context, {
+                      'title': title,
+                      'subTitle': subTitle,
+                    });
+                  } else {
+                    autoValidateMode = AutovalidateMode.always;
+                    setState(() {});
+                  }
+                },
+              );
             },
           ),
         ],

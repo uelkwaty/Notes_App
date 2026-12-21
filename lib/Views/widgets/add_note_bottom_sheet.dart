@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
 import 'package:note_app/Views/widgets/add_note_form.dart';
 import 'package:note_app/cubits/add_note_cubit/notes_cubit.dart';
 
@@ -22,9 +21,12 @@ class AddNoteBottomSheet extends StatelessWidget {
             }
           },
           builder: (context, state) {
-            return ModalProgressHUD(
-              inAsyncCall: state is NotesLoading ? true : false,
-              child: SingleChildScrollView(child: const AddNoteForm()),
+            return AbsorbPointer(
+              absorbing: state is NotesLoading ? true : false,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: const SingleChildScrollView(child: AddNoteForm()),
+              ),
             );
           },
         ),
