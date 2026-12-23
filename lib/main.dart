@@ -4,6 +4,7 @@ import 'package:hive_flutter/hive_flutter.dart';
 import 'package:note_app/Model/Note_model.dart';
 import 'package:note_app/Views/notes_view.dart';
 import 'package:note_app/Views/widgets/constants.dart';
+import 'package:note_app/cubits/add_note_cubit/cubit/read_notes_cubit_cubit.dart';
 import 'package:note_app/cubits/add_note_cubit/notes_cubit.dart';
 import 'package:note_app/simpie_bloc_observer.dart';
 
@@ -23,7 +24,10 @@ class NotesApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MultiBlocProvider(
-      providers: [BlocProvider(create: (context) => NotesCubit())],
+      providers: [
+        BlocProvider(create: (context) => NotesCubit()),
+        BlocProvider(create: (context) => ReadNotesCubit()),
+      ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
         theme: ThemeData(brightness: Brightness.dark, fontFamily: 'Poppins'),

@@ -34,7 +34,6 @@ class _AddNoteFormState extends State<AddNoteForm> {
           BlocBuilder<NotesCubit, NotesState>(
             builder: (context, state) {
               return CustomBottom(
-                isLoading: state is NotesLoading ? true : false,
                 onTap: () {
                   if (formKey.currentState!.validate()) {
                     formKey.currentState!.save();

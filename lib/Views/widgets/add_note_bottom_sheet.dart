@@ -5,34 +5,20 @@ import 'package:note_app/cubits/add_note_cubit/notes_cubit.dart';
 
 class AddNoteBottomSheet extends StatelessWidget {
   const AddNoteBottomSheet({super.key});
+
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) => NotesCubit(),
       child: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 16),
-        child: BlocConsumer<NotesCubit, NotesState>(
-          listener: (context, state) {
-            if (state is NotesFailure) {
-              print('Failed to add note: ${state.errorMessage}');
-            }
-            if (state is NotesSuccess) {
-              Navigator.pop(context);
-            }
-          },
-          builder: (context, state) {
-            return AbsorbPointer(
-              absorbing: state is NotesLoading ? true : false,
-              child: Padding(
-                padding: EdgeInsets.only(
-                  left: 16,
-                  right: 16,
-                  bottom: MediaQuery.of(context).viewInsets.bottom,
-                ),
-                child: const SingleChildScrollView(child: AddNoteForm()),
-              ),
-            );
-          },
+        padding: const EdgeInsets.symmetric(horizontal: 16),
+        child: Padding(
+          padding: EdgeInsets.only(
+            left: 16,
+            right: 16,
+            bottom: MediaQuery.of(context).viewInsets.bottom,
+          ),
+          child: const SingleChildScrollView(child: AddNoteForm()),
         ),
       ),
     );
