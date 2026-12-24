@@ -46,14 +46,14 @@ class NoteItem extends StatelessWidget {
                 ),
               ),
               trailing: IconButton(
+                onPressed: () {
+                  note.delete();
+                },
                 icon: const Icon(
                   size: 30,
                   Icons.delete,
                   color: Color.fromARGB(255, 15, 14, 14),
                 ),
-                onPressed: () {
-                  // Handle delete button press
-                },
               ),
             ),
             Padding(
