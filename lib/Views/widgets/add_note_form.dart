@@ -39,7 +39,7 @@ class _AddNoteFormState extends State<AddNoteForm> {
                   if (formKey.currentState!.validate()) {
                     formKey.currentState!.save();
                     var currentDate = DateTime.now();
-                    var formattedCurrentDate = DateFormat.yMd().format(
+                    var formattedCurrentDate = DateFormat.yMEd().format(
                       currentDate,
                     );
                     var noteModel = NoteModel(

@@ -1,8 +1,10 @@
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:note_app/Model/Note_model.dart';
 import 'package:note_app/Views/edit_note_view.dart';
+import 'package:note_app/cubits/add_note_cubit/cubit/read_notes_cubit_cubit.dart';
 
 class NoteItem extends StatelessWidget {
   const NoteItem({super.key, required this.note});
@@ -15,7 +17,7 @@ class NoteItem extends StatelessWidget {
           context,
           MaterialPageRoute(
             builder: (context) {
-              return const EditNoteView();
+              return EditNoteView(note: note);
             },
           ),
         );
@@ -48,21 +50,25 @@ class NoteItem extends StatelessWidget {
               trailing: IconButton(
                 onPressed: () {
                   note.delete();
+                  BlocProvider.of<ReadNotesCubit>(context).fetchAllNotes();
                 },
-                icon: const Icon(
-                  size: 30,
-                  Icons.delete,
-                  color: Color.fromARGB(255, 15, 14, 14),
+                icon: Padding(
+                  padding: const EdgeInsets.only(right: 0.1),
+                  child: const Icon(
+                    size: 30,
+                    Icons.delete,
+                    color: Color.fromARGB(255, 15, 14, 14),
+                  ),
                 ),
               ),
             ),
             Padding(
-              padding: const EdgeInsets.only(right: 24),
+              padding: const EdgeInsets.only(right: 1),
               child: Text(
                 note.date,
                 style: TextStyle(
                   color: Colors.black.withValues(alpha: 0.5),
-                  fontSize: 16,
+                  fontSize: 10,
                 ),
               ),
             ),

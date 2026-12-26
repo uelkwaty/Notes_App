@@ -10,10 +10,11 @@ part 'read_notes_cubit_state.dart';
 class ReadNotesCubit extends Cubit<NotesState> {
   ReadNotesCubit() : super(NotesInitial());
 
-  List<NoteModel>? notes;
+  List<NoteModel>? notes = [];
 
-  fetchAllNotes() async {
+  dynamic fetchAllNotes() {
     var noteBox = Hive.box<NoteModel>(KNoteBox);
     notes = noteBox.values.toList();
+    emit(NotesSuccess());
   }
 }

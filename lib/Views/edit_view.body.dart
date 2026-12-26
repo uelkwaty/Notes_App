@@ -1,21 +1,55 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:note_app/Model/Note_model.dart';
 import 'package:note_app/Views/widgets/coustom_text_field.dart';
 import 'package:note_app/Views/widgets/custom_app_bar.dart';
+import 'package:note_app/cubits/add_note_cubit/notes_cubit.dart';
 
-class EditNoteViewBody extends StatelessWidget {
-  const EditNoteViewBody({super.key});
+class EditNoteViewBody extends StatefulWidget {
+  const EditNoteViewBody({super.key, required this.note});
+  final NoteModel note;
+
+  @override
+  State<EditNoteViewBody> createState() => _EditNoteViewBodyState();
+}
+
+class _EditNoteViewBodyState extends State<EditNoteViewBody> {
+  String? titel;
+  String? content;
+
   @override
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 24),
       child: Column(
-        children: const [
-          SizedBox(height: 50),
-          CustomAppBar(title: 'Edit Note', icon: Icons.check),
-          SizedBox(height: 50),
-          CustomTextField(hint: 'Title'),
-          SizedBox(height: 16),
-          CustomTextField(hint: 'Content', maxLines: 5),
+        children: [
+          const SizedBox(height: 50),
+          CustomAppBar(
+            onPressed: () {
+              widget.note.title = titel ?? widget.note.title;
+              widget.note.subTitle = titel ?? widget.note.subTitle;
+              widget.note.save();
+              BlocProvider.of<NotesCubit>(context).fatchAllNotes();
+              Navigator.pop(context);
+            },
+            title: 'Edit Note',
+            icon: Icons.check,
+          ),
+          const SizedBox(height: 50),
+          CustomTextField(
+            onChanged: (value) {
+              titel = value;
+            },
+            hint: widget.note.title,
+          ),
+          const SizedBox(height: 16),
+          CustomTextField(
+            onChanged: (value) {
+              content = value;
+            },
+            hint: widget.note.subTitle,
+            maxLines: 5,
+          ),
         ],
       ),
     );

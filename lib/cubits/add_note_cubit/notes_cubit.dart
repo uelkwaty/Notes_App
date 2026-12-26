@@ -9,9 +9,15 @@ part 'notes_state.dart';
 class NotesCubit extends Cubit<NotesState> {
   NotesCubit() : super(NotesInitial());
 
+  List<NoteModel>? notes;
+  fatchAllNotes() {
+    var notesBox = Hive.box<NoteModel>(KNoteBox);
+    notes = notesBox.values.toList();
+    emit(NotesSuccess());
+  }
+
   addNote(NoteModel note) async {
     var noteBox = Hive.box<NoteModel>(KNoteBox);
     await noteBox.add(note);
-    List<NoteModel> notes = noteBox.values.toList();
   }
 }
