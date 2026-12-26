@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
 import 'package:note_app/Model/Note_model.dart';
+import 'package:note_app/Views/widgets/Colors_List_view.dart';
 import 'package:note_app/Views/widgets/coustom_text_field.dart';
 import 'package:note_app/Views/widgets/custom_buttom.dart';
 import 'package:note_app/cubits/add_note_cubit/notes_cubit.dart';
@@ -31,7 +32,9 @@ class _AddNoteFormState extends State<AddNoteForm> {
             maxLines: 5,
             onSaved: (value) => subTitle = value,
           ),
+          const ColorsListView(),
           const SizedBox(height: 16),
+
           BlocBuilder<NotesCubit, NotesState>(
             builder: (context, state) {
               return CustomBottom(
