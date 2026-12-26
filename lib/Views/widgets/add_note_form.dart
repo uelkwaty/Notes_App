@@ -27,11 +27,8 @@ class _AddNoteFormState extends State<AddNoteForm> {
           const SizedBox(height: 32),
           CustomTextField(hint: 'Title', onSaved: (value) => title = value),
           const SizedBox(height: 16),
-          CustomTextField(
-            hint: 'Content',
-            maxLines: 5,
-            onSaved: (value) => subTitle = value,
-          ),
+          CustomTextField(hint: 'Content', maxLines: 5),
+          const SizedBox(height: 16),
           const ColorsListView(),
           const SizedBox(height: 16),
 
