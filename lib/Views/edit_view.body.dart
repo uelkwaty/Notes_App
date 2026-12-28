@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:note_app/Model/Note_model.dart';
 import 'package:note_app/Views/widgets/coustom_text_field.dart';
 import 'package:note_app/Views/widgets/custom_app_bar.dart';
+import 'package:note_app/cubits/add_note_cubit/cubit/read_notes_cubit_cubit.dart';
 import 'package:note_app/cubits/add_note_cubit/notes_cubit.dart';
 
 class EditNoteViewBody extends StatefulWidget {
@@ -29,7 +30,7 @@ class _EditNoteViewBodyState extends State<EditNoteViewBody> {
               widget.note.title = titel ?? widget.note.title;
               widget.note.subTitle = titel ?? widget.note.subTitle;
               widget.note.save();
-              BlocProvider.of<NotesCubit>(context).fatchAllNotes();
+              BlocProvider.of<ReadNotesCubit>(context).fetchAllNotes();
               Navigator.pop(context);
             },
             title: 'Edit Note',

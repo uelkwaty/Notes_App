@@ -5,6 +5,7 @@ import 'package:note_app/Model/Note_model.dart';
 import 'package:note_app/Views/widgets/Colors_List_view.dart';
 import 'package:note_app/Views/widgets/coustom_text_field.dart';
 import 'package:note_app/Views/widgets/custom_buttom.dart';
+import 'package:note_app/cubits/add_note_cubit/cubit/read_notes_cubit_cubit.dart';
 import 'package:note_app/cubits/add_note_cubit/notes_cubit.dart';
 
 class AddNoteForm extends StatefulWidget {
@@ -27,7 +28,11 @@ class _AddNoteFormState extends State<AddNoteForm> {
           const SizedBox(height: 32),
           CustomTextField(hint: 'Title', onSaved: (value) => title = value),
           const SizedBox(height: 16),
-          CustomTextField(hint: 'Content', maxLines: 5),
+          CustomTextField(
+            hint: 'Content',
+            maxLines: 5,
+            onSaved: (value) => subTitle = value,
+          ),
           const SizedBox(height: 16),
           const ColorsListView(),
           const SizedBox(height: 16),
@@ -35,7 +40,7 @@ class _AddNoteFormState extends State<AddNoteForm> {
           BlocBuilder<NotesCubit, NotesState>(
             builder: (context, state) {
               return CustomBottom(
-                onTap: () {
+                onTap: () async {
                   if (formKey.currentState!.validate()) {
                     formKey.currentState!.save();
                     var currentDate = DateTime.now();
@@ -48,8 +53,9 @@ class _AddNoteFormState extends State<AddNoteForm> {
                       date: formattedCurrentDate,
                       color: Colors.orange.toARGB32(),
                     );
-                    BlocProvider.of<NotesCubit>(context).addNote(noteModel);
-
+                    await BlocProvider.of<NotesCubit>(context)
+                        .addNote(noteModel);
+                    BlocProvider.of<ReadNotesCubit>(context).fetchAllNotes();
                     Navigator.pop(context, {
                       'title': title,
                       'subTitle': subTitle,
