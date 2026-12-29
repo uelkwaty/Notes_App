@@ -21,7 +21,7 @@ class NotesCubit extends Cubit<NotesState> {
   }
 
   addNote(NoteModel note) async {
-    note.color = color!.value;
+    note.color = color.value;
     var noteBox = Hive.box<NoteModel>(KNoteBox);
     await noteBox.add(note);
     fatchAllNotes();

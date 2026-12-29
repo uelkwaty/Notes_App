@@ -3,13 +3,12 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:note_app/Model/Note_model.dart';
 import 'package:note_app/Views/widgets/coustom_text_field.dart';
 import 'package:note_app/Views/widgets/custom_app_bar.dart';
+import 'package:note_app/Views/widgets/edit_note_color_list_view.dart';
 import 'package:note_app/cubits/add_note_cubit/cubit/read_notes_cubit_cubit.dart';
-import 'package:note_app/cubits/add_note_cubit/notes_cubit.dart';
 
 class EditNoteViewBody extends StatefulWidget {
   const EditNoteViewBody({super.key, required this.note});
   final NoteModel note;
-
   @override
   State<EditNoteViewBody> createState() => _EditNoteViewBodyState();
 }
@@ -17,7 +16,6 @@ class EditNoteViewBody extends StatefulWidget {
 class _EditNoteViewBodyState extends State<EditNoteViewBody> {
   String? titel;
   String? content;
-
   @override
   Widget build(BuildContext context) {
     return Padding(
@@ -28,9 +26,12 @@ class _EditNoteViewBodyState extends State<EditNoteViewBody> {
           CustomAppBar(
             onPressed: () {
               widget.note.title = titel ?? widget.note.title;
-              widget.note.subTitle = titel ?? widget.note.subTitle;
+              widget.note.subTitle = content ?? widget.note.subTitle;
+
               widget.note.save();
+
               BlocProvider.of<ReadNotesCubit>(context).fetchAllNotes();
+
               Navigator.pop(context);
             },
             title: 'Edit Note',
@@ -51,6 +52,8 @@ class _EditNoteViewBodyState extends State<EditNoteViewBody> {
             hint: widget.note.subTitle,
             maxLines: 5,
           ),
+          const SizedBox(height: 16),
+          EditNoteColorsList(note: widget.note),
         ],
       ),
     );
